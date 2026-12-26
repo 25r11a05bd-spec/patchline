@@ -6,13 +6,20 @@ import { useTheme } from '@/context/ThemeContext';
 import ParticleRaysLoader from './ParticleRaysLoader';
 
 interface AuthShellProps {
-  mode: 'login' | 'register';
+  mode: 'login' | 'register' | 'onboarding';
+  maxWidthClass?: string;
+  aboveCard?: React.ReactNode;
   children: React.ReactNode;
 }
 
 const NAV_LABELS = ['Product', 'Solutions', 'Docs', 'Pricing'] as const;
 
-export default function AuthShell({ mode, children }: AuthShellProps) {
+export default function AuthShell({
+  mode,
+  maxWidthClass = 'max-w-[432px]',
+  aboveCard,
+  children,
+}: AuthShellProps) {
   const { resolvedTheme, toggleTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -76,7 +83,7 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
               </span>
             </button>
 
-            {mode === 'register' ? (
+            {mode === 'register' && (
               <Link
                 href="/login"
                 data-design-text-token="body-md"
@@ -84,7 +91,8 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
               >
                 Sign in
               </Link>
-            ) : (
+            )}
+            {mode === 'login' && (
               <Link
                 href="/login?mode=register"
                 data-component-id="button-primary"
@@ -101,7 +109,7 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
 
       {/* Centered Auth Container Below Navbar */}
       <main className="relative z-10 flex-1 w-full flex items-center justify-center p-4 sm:p-6">
-        <div className="relative w-full max-w-[432px] md:-translate-y-6">
+        <div className={`relative w-full ${maxWidthClass} md:-translate-y-6`}>
           {/* Top-left Brand Mark + Mobile Theme Toggle */}
           <div className="flex items-center justify-between mb-4">
             <Link
@@ -135,6 +143,8 @@ export default function AuthShell({ mode, children }: AuthShellProps) {
               </span>
             </button>
           </div>
+
+          {aboveCard}
 
           {/* Card + Desktop Left Theme Toggle */}
           <div className="relative">

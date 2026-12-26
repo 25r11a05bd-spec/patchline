@@ -1,30 +1,10 @@
 import type { Metadata, Viewport } from 'next';
-import { Geist, Inter, JetBrains_Mono, Alata, Instrument_Sans, Spline_Sans_Mono } from 'next/font/google';
+import { Alata, Instrument_Sans, Spline_Sans_Mono } from 'next/font/google';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { ToastProvider } from '@/components/ToastNotification';
 
-const geist = Geist({
-  subsets: ['latin'],
-  variable: '--font-display',
-  weight: ['500', '600', '700'],
-  display: 'swap',
-  preload: true,
-});
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-  preload: true,
-});
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  weight: ['400', '500', '600'],
-  display: 'swap',
-  preload: true,
-});
 const alata = Alata({
   subsets: ['latin'],
   variable: '--font-alata',
@@ -60,8 +40,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#070609' },
-    { media: '(prefers-color-scheme: light)', color: '#F7F7F9' },
+    { media: '(prefers-color-scheme: dark)', color: '#050A1A' },
+    { media: '(prefers-color-scheme: light)', color: '#F5F8FF' },
   ],
 };
 
@@ -71,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${inter.variable} ${jetbrainsMono.variable} ${alata.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
+      className={`${alata.variable} ${instrumentSans.variable} ${splineSansMono.variable}`}
       suppressHydrationWarning
       data-scroll-behavior="smooth"
     >

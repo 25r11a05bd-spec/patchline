@@ -240,7 +240,11 @@ function readCssFloat(element: HTMLElement, varName: string, fallback: number): 
   return Number.isFinite(parsed) ? parsed : fallback;
 }
 
-export default function ParticleRays() {
+export interface ParticleRaysProps {
+  interactive?: boolean;
+}
+
+export default function ParticleRays({ interactive = true }: ParticleRaysProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const { resolvedTheme } = useTheme();
   const themeRef = useRef<'dark' | 'light'>(resolvedTheme);
@@ -542,8 +546,10 @@ export default function ParticleRays() {
     intersectionObserver.observe(canvas);
 
     window.addEventListener('resize', onResize, { passive: true });
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    if (interactive) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true });
+      window.addEventListener('pointerdown', onPointerDown, { passive: true });
+    }
     document.addEventListener('visibilitychange', onVisibilityChange, { passive: true });
     motion?.addEventListener('change', onMotionChange);
 
@@ -560,8 +566,10 @@ export default function ParticleRays() {
       syncThemeRef.current = null;
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('resize', onResize);
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
+      if (interactive) {
+        window.removeEventListener('pointermove', onPointerMove);
+        window.removeEventListener('pointerdown', onPointerDown);
+      }
       document.removeEventListener('visibilitychange', onVisibilityChange);
       motion?.removeEventListener('change', onMotionChange);
       resizeObserver.disconnect();
@@ -569,7 +577,7 @@ export default function ParticleRays() {
       gl.deleteProgram(beam.program);
       gl.deleteProgram(dust.program);
     };
-  }, []);
+  }, [interactive]);
 
   return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 w-full h-full z-0" />;
 }

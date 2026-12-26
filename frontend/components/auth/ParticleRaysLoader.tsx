@@ -6,10 +6,14 @@ const ParticleRays = dynamic(() => import('./ParticleRays'), {
   ssr: false,
 });
 
-export default function ParticleRaysLoader() {
+interface ParticleRaysLoaderProps {
+  interactive?: boolean;
+}
+
+export default function ParticleRaysLoader({ interactive = true }: ParticleRaysLoaderProps) {
   return (
     <>
-      <ParticleRays />
+      <ParticleRays interactive={interactive} />
       <div aria-hidden="true" className="auth-overlay pointer-events-none absolute inset-0 z-[1]" />
     </>
   );
