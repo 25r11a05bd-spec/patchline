@@ -6,8 +6,13 @@ import { useTheme, ThemeMode } from '@/context/ThemeContext';
 
 export default function ThemeToggle({ className = '' }: { className?: string }) {
   const { theme, resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -18,6 +23,9 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
+
+  const activeMode = mounted ? theme : 'dark';
+  const activeTheme = mounted ? resolvedTheme : 'dark';
 
   const options: { mode: ThemeMode; label: string; icon: typeof Sun }[] = [
     { mode: 'dark', label: 'Dark (Obsidian)', icon: Moon },
@@ -31,11 +39,11 @@ export default function ThemeToggle({ className = '' }: { className?: string }) 
         type="button"
         suppressHydrationWarning
         onClick={() => setDropdownOpen((prev) => !prev)}
-        aria-label={`Current theme: ${theme}. Click to change theme.`}
-        title={`Current theme: ${theme} (${resolvedTheme})`}
+        aria-label={`Current theme: ${activeMode}. Click to change theme.`}
+        title={`Current theme: ${activeMode} (${activeTheme})`}
         className={`relative w-8 h-8 rounded-lg border border-border-default bg-bg-card hover:bg-bg-subtle text-text-secondary hover:text-text-primary transition-all flex items-center justify-center shadow-sm ${className}`}
       >
-        {resolvedTheme === 'dark' ? (
+        {activeTheme === 'dark' ? (
           <Moon size={15} strokeWidth={1.75} className="text-accent-cyan transition-transform duration-300" />
         ) : (
           <Sun size={15} strokeWidth={1.75} className="text-accent-amber transition-transform duration-300" />

@@ -81,12 +81,389 @@
 
   /* Radius system */
   --radius-sm:   6px;
+  --radius-DEFAULT: 8px;
   --radius-md:   9px;
   --radius-lg:   12px;
   --radius-xl:   14px;
   --radius-2xl:  16px;
 
+  /* Stitch Landing Page tokens (scoped values overridden under .landing-theme) */
+  --color-primary: var(--primary);
+  --color-on-primary: #F4F7FF;
+  --color-primary-container: #122359;
+  --color-on-primary-container: #C8D5FF;
+  --color-on-accent: #050A1A;
+  --color-surface-container-low: #081028;
+  --color-surface-container: #0A1330;
+  --color-surface-container-high: #101D45;
+  --color-on-surface: #F4F7FF;
+  --color-on-surface-variant: #9AA7CC;
+  --color-outline: #1B2A5E;
+  --color-outline-variant: #131E44;
+  --color-error: #FF5A6E;
+  --color-on-error: #3B0610;
+  --color-error-container: #2A0F1A;
+  --color-on-error-container: #FF5A6E;
+  --color-on-success: #050A1A;
+  --color-success-container: #0B2922;
+  --color-on-success-container: #3DDC97;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 64px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 700;
+
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 700;
+
+  --text-headline-lg: 36px;
+  --text-headline-lg--line-height: 44px;
+  --text-headline-lg--letter-spacing: -0.5px;
+  --text-headline-lg--font-weight: 700;
+
+  --text-headline-lg-mobile: 26px;
+  --text-headline-lg-mobile--line-height: 32px;
+  --text-headline-lg-mobile--letter-spacing: -0.25px;
+  --text-headline-lg-mobile--font-weight: 700;
+
+  --text-title-md: 18px;
+  --text-title-md--line-height: 26px;
+  --text-title-md--letter-spacing: -0.1px;
+  --text-title-md--font-weight: 600;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 20px;
+  --text-label-lg--letter-spacing: 0px;
+  --text-label-lg--font-weight: 600;
+
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.5px;
+  --text-label-md--font-weight: 500;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 0.6px;
+  --text-label-sm--font-weight: 500;
+
+  --text-code-sm: 12px;
+  --text-code-sm--line-height: 18px;
+  --text-code-sm--letter-spacing: 0px;
+  --text-code-sm--font-weight: 400;
+
+  --ease-state-change: ease-out;
+  --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
+
   --breakpoint-xs: 30rem;
+}
+
+@theme inline {
+  --font-headline: var(--font-alata), sans-serif;
+  --font-title: var(--font-instrument-sans), sans-serif;
+  --font-body: var(--font-instrument-sans), sans-serif;
+  --font-label: var(--font-spline-sans-mono), sans-serif;
+  --font-code: var(--font-spline-sans-mono), monospace;
+}
+
+@utility duration-state-change {
+  transition-duration: 120ms;
+}
+
+@utility duration-surface-enter {
+  transition-duration: 240ms;
+}
+
+@utility delay-state-change {
+  transition-delay: 0ms;
+}
+
+@utility delay-surface-enter {
+  transition-delay: 0ms;
+}
+
+/* ── Material Symbols base alignment (used by landing page) ── */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* ── Scoped Stitch Landing & Auth Theme (Dark default) ── */
+.landing-theme,
+.auth-theme {
+  --font-display: var(--font-alata), sans-serif;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  --color-primary: #2F5BFF;
+  --color-on-primary: #F4F7FF;
+  --color-primary-container: #122359;
+  --color-on-primary-container: #C8D5FF;
+  --color-accent: #6C8CFF;
+  --color-on-accent: #050A1A;
+  --color-surface: #050A1A;
+  --color-surface-container-low: #081028;
+  --color-surface-container: #0A1330;
+  --color-surface-container-high: #101D45;
+  --color-on-surface: #F4F7FF;
+  --color-on-surface-variant: #9AA7CC;
+  --color-outline: #1B2A5E;
+  --color-outline-variant: #131E44;
+  --color-error: #FF5A6E;
+  --color-on-error: #3B0610;
+  --color-error-container: #2A0F1A;
+  --color-on-error-container: #FF5A6E;
+  --color-success: #3DDC97;
+  --color-on-success: #050A1A;
+  --color-success-container: #0C2A22;
+  --color-on-success-container: #3DDC97;
+
+  --landing-header-bg: transparent;
+  --landing-header-border: transparent;
+  --landing-header-blur: 0px;
+  --landing-brand-icon-bg: rgba(18, 35, 89, 0.8);
+  --landing-brand-icon-border: rgba(108, 140, 255, 0.35);
+  --landing-brand-icon-color: #6C8CFF;
+  --landing-start-bg: #0A1330;
+  --landing-start-hover: #101D45;
+  --landing-start-text: #F4F7FF;
+  --landing-start-border: #1B2A5E;
+  --landing-badge-bg: rgba(10, 19, 48, 0.9);
+  --landing-badge-text: #9AA7CC;
+  --landing-badge-dot: #6C8CFF;
+  --landing-subheadline-text: #9AA7CC;
+  --landing-btn-shadow: none;
+  --landing-btn-secondary-shadow: none;
+  --landing-card-bg: linear-gradient(180deg, rgba(16, 28, 68, 0.88) 0%, rgba(10, 19, 48, 0.88) 100%);
+  --landing-card-shadow: none;
+  --landing-card-hover-border: rgba(47, 91, 255, 0.5);
+  --landing-card-icon-bg: #101C44;
+  --landing-card-icon-color: #A9BDFF;
+  --landing-card-label-pipeline: #A9BDFF;
+  --landing-card-label-patch: #6C8CFF;
+  --landing-card-label-flaw: #FF5A6E;
+  --landing-card-flaw-item: #FF5A6E;
+  --landing-vignette: radial-gradient(ellipse 64% 58% at 50% 35%, rgba(5, 10, 26, 0) 0%, rgba(5, 10, 26, 0.58) 64%, rgba(5, 10, 26, 0.96) 100%);
+  --landing-cubes-face: #0A1330;
+  --landing-cubes-edge: #2F5BFF;
+  --landing-cubes-ripple: #6C8CFF;
+  --landing-star-launch-color: #A9BDFF;
+  --landing-star-launch-trail: #2F5BFF;
+  --landing-star-start-color: #A9BDFF;
+  --landing-star-start-trail: #2F5BFF;
+  --landing-selection-bg: rgba(47, 91, 255, 0.3);
+}
+
+/* ── Scoped Stitch Landing & Auth Theme (Light mode) ── */
+:root[data-theme='light'] .landing-theme,
+html.light .landing-theme,
+:root[data-theme='light'] .auth-theme,
+html.light .auth-theme {
+  --color-primary: #2F5BFF;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EEF3FF;
+  --color-on-primary-container: #2748D8;
+  --color-accent: #2748D8;
+  --color-on-accent: #FFFFFF;
+  --color-surface: #F5F8FF;
+  --color-surface-container-low: #EEF3FF;
+  --color-surface-container: #FFFFFF;
+  --color-surface-container-high: #EEF3FF;
+  --color-on-surface: #0A1330;
+  --color-on-surface-variant: #5B6B94;
+  --color-outline: #D6E0FA;
+  --color-outline-variant: #E3EBFF;
+  --color-error: #D92D4A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFF0F2;
+  --color-on-error-container: #C41E3A;
+  --color-success: #0F9D63;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #E8F8F1;
+  --color-on-success-container: #097D4D;
+
+  --landing-header-bg: rgba(255, 255, 255, 0.8);
+  --landing-header-border: #D6E0FA;
+  --landing-header-blur: 12px;
+  --landing-brand-icon-bg: #EEF3FF;
+  --landing-brand-icon-border: #D6E0FA;
+  --landing-brand-icon-color: #2F5BFF;
+  --landing-start-bg: #2F5BFF;
+  --landing-start-hover: #1E45E0;
+  --landing-start-text: #FFFFFF;
+  --landing-start-border: #2F5BFF;
+  --landing-badge-bg: #EEF3FF;
+  --landing-badge-text: #3B5BDB;
+  --landing-badge-dot: #2F5BFF;
+  --landing-subheadline-text: #4B5B84;
+  --landing-btn-shadow: 0 4px 14px rgba(47, 91, 255, 0.08);
+  --landing-btn-secondary-shadow: 0 4px 14px rgba(47, 91, 255, 0.06);
+  --landing-card-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 248, 255, 0.92) 100%);
+  --landing-card-shadow: 0 8px 24px rgba(47, 91, 255, 0.08);
+  --landing-card-hover-border: rgba(47, 91, 255, 0.4);
+  --landing-card-icon-bg: #EEF3FF;
+  --landing-card-icon-color: #2F5BFF;
+  --landing-card-label-pipeline: #3B5BDB;
+  --landing-card-label-patch: #3B5BDB;
+  --landing-card-label-flaw: #C41E3A;
+  --landing-card-flaw-item: #C41E3A;
+  --landing-vignette: radial-gradient(ellipse 64% 58% at 50% 35%, rgba(245, 248, 255, 0) 0%, rgba(245, 248, 255, 0.58) 64%, rgba(245, 248, 255, 0.96) 100%);
+  --landing-cubes-face: #E8EEFF;
+  --landing-cubes-edge: #2F5BFF;
+  --landing-cubes-ripple: #2F5BFF;
+  --landing-star-launch-color: #2F5BFF;
+  --landing-star-launch-trail: #6C8CFF;
+  --landing-star-start-color: #DCE6FF;
+  --landing-star-start-trail: #A9BDFF;
+  --landing-selection-bg: rgba(47, 91, 255, 0.15);
+}
+
+.landing-theme ::selection,
+.auth-theme ::selection {
+  background: var(--landing-selection-bg);
+  color: var(--color-on-surface);
+}
+
+.landing-theme h1,
+.landing-theme h2,
+.landing-theme h3,
+.landing-theme h4,
+.landing-theme h5,
+.landing-theme h6,
+.auth-theme h1,
+.auth-theme h2,
+.auth-theme h3,
+.auth-theme h4,
+.auth-theme h5,
+.auth-theme h6 {
+  color: var(--color-on-surface);
+}
+
+.landing-theme h1,
+.auth-theme h1 {
+  font-family: var(--font-headline);
+}
+
+.landing-theme h2,
+.auth-theme h2 {
+  font-family: var(--font-title);
+}
+
+/* ── Scoped Stitch Auth Theme tokens (Dark default) ── */
+.auth-theme {
+  --auth-overlay: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(47, 91, 255, 0.14) 0%, rgba(5, 10, 26, 0) 68%),
+    radial-gradient(ellipse 90% 80% at 50% 50%, rgba(5, 10, 26, 0) 45%, rgba(5, 10, 26, 0.72) 100%);
+  --auth-header-bg: rgba(5, 10, 26, 0.4);
+  --auth-header-border: rgba(27, 42, 94, 0.5);
+  --auth-header-blur: 4px;
+  --auth-brand-icon-bg: rgba(18, 35, 89, 0.8);
+  --auth-card-brand-icon-bg: #101D45;
+  --auth-brand-icon-border: rgba(108, 140, 255, 0.35);
+  --auth-brand-icon-color: #6C8CFF;
+  --auth-brand-ai: #C8D5FF;
+  --auth-nav-text: #C8D5FF;
+  --auth-toggle-bg: #0A1330;
+  --auth-toggle-hover-bg: #101D45;
+  --auth-toggle-text: #9AA7CC;
+  --auth-toggle-hover-text: #F4F7FF;
+  --auth-toggle-border: #1B2A5E;
+  --auth-toggle-float-bg: rgba(10, 19, 48, 0.6);
+  --auth-toggle-float-text: #C8D5FF;
+  --auth-toggle-float-border: rgba(27, 42, 94, 0.6);
+  --auth-toggle-shadow: none;
+  --auth-nav-cta-shadow: none;
+  --auth-card-bg: rgba(10, 19, 48, 0.35);
+  --auth-card-border: rgba(27, 42, 94, 0.6);
+  --auth-card-shadow: 0 24px 64px rgba(2, 6, 20, 0.65);
+  --auth-eyebrow: #C8D5FF;
+  --auth-input-bg: rgba(5, 10, 26, 0.45);
+  --auth-input-icon: #9AA7CC;
+  --auth-input-placeholder: #9AA7CC;
+  --auth-input-focus-ring: rgba(47, 91, 255, 0.30);
+  --auth-cta-bg: linear-gradient(90deg, #2248D8 0%, #2F5BFF 100%);
+  --auth-cta-shadow: 0 8px 24px rgba(47, 91, 255, 0.28);
+  --auth-cta-ring-offset: #0A1330;
+  --auth-link: #6C8CFF;
+  --auth-link-hover: #C8D5FF;
+  --auth-rays-color: #2F5BFF;
+  --auth-rays-particle: #A9BDFF;
+  --auth-rays-intensity: 1;
+  --auth-rays-length: 1;
+}
+
+/* ── Scoped Stitch Auth Theme tokens (Light mode) ── */
+:root[data-theme='light'] .auth-theme,
+html.light .auth-theme {
+  --auth-overlay: radial-gradient(ellipse 65% 45% at 50% 0%, rgba(47, 91, 255, 0.07) 0%, rgba(245, 248, 255, 0) 68%);
+  --auth-header-bg: rgba(255, 255, 255, 0.85);
+  --auth-header-border: #D6E0FA;
+  --auth-header-blur: 12px;
+  --auth-brand-icon-bg: #EEF3FF;
+  --auth-card-brand-icon-bg: #EEF3FF;
+  --auth-brand-icon-border: rgba(47, 91, 255, 0.2);
+  --auth-brand-icon-color: #2F5BFF;
+  --auth-brand-ai: #2341C7;
+  --auth-nav-text: #46557D;
+  --auth-toggle-bg: #FFFFFF;
+  --auth-toggle-hover-bg: #EEF3FF;
+  --auth-toggle-text: #2F5BFF;
+  --auth-toggle-hover-text: #2F5BFF;
+  --auth-toggle-border: #D6E0FA;
+  --auth-toggle-float-bg: #FFFFFF;
+  --auth-toggle-float-text: #2F5BFF;
+  --auth-toggle-float-border: #D6E0FA;
+  --auth-toggle-shadow: 0 4px 12px rgba(47, 91, 255, 0.08);
+  --auth-nav-cta-shadow: 0 6px 18px rgba(47, 91, 255, 0.24);
+  --auth-card-bg: rgba(255, 255, 255, 0.56);
+  --auth-card-border: rgba(214, 224, 250, 0.8);
+  --auth-card-shadow: 0 12px 32px rgba(47, 91, 255, 0.10);
+  --auth-eyebrow: #3B5BDB;
+  --auth-input-bg: rgba(255, 255, 255, 0.70);
+  --auth-input-icon: #8A97BD;
+  --auth-input-placeholder: #8A97BD;
+  --auth-input-focus-ring: rgba(47, 91, 255, 0.20);
+  --auth-cta-bg: linear-gradient(90deg, #2248D8 0%, #2F5BFF 100%);
+  --auth-cta-shadow: 0 8px 24px rgba(47, 91, 255, 0.22);
+  --auth-cta-ring-offset: #FFFFFF;
+  --auth-link: #2748D8;
+  --auth-link-hover: #2F5BFF;
+  --auth-rays-color: #2F5BFF;
+  --auth-rays-particle: #2748D8;
+  --auth-rays-intensity: 0.62;
+  --auth-rays-length: 0.92;
 }
 
 /* ── Dark Mode: PatchLine Obsidian ── */
@@ -559,6 +936,202 @@ html.light {
   }
   .card-surface:hover {
     border-color: var(--border-strong);
+  }
+
+  /* ── Landing Page scoped classes ── */
+  .landing-header {
+    background-color: var(--landing-header-bg);
+    border-bottom: 1px solid var(--landing-header-border);
+    backdrop-filter: blur(var(--landing-header-blur));
+    -webkit-backdrop-filter: blur(var(--landing-header-blur));
+  }
+
+  .landing-brand-icon {
+    background-color: var(--landing-brand-icon-bg);
+    border: 1px solid var(--landing-brand-icon-border);
+    color: var(--landing-brand-icon-color);
+  }
+
+  .landing-start-btn {
+    background-color: var(--landing-start-bg);
+    color: var(--landing-start-text);
+    border: 1px solid var(--landing-start-border);
+  }
+  .landing-start-btn:hover {
+    background-color: var(--landing-start-hover);
+  }
+
+  .landing-status-badge {
+    background-color: var(--landing-badge-bg);
+    color: var(--landing-badge-text);
+  }
+
+  .landing-status-dot {
+    background-color: var(--landing-badge-dot);
+  }
+
+  .landing-subheadline {
+    color: var(--landing-subheadline-text);
+  }
+
+  .landing-hero-primary-btn {
+    box-shadow: var(--landing-btn-shadow);
+  }
+
+  .landing-hero-secondary-btn {
+    box-shadow: var(--landing-btn-secondary-shadow);
+  }
+
+  .landing-card {
+    background: var(--landing-card-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: var(--landing-card-shadow);
+  }
+  .landing-card:hover {
+    border-color: var(--landing-card-hover-border);
+  }
+
+  .landing-card-icon-wrap {
+    background-color: var(--landing-card-icon-bg);
+  }
+
+  .landing-icon-light {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+    color: var(--landing-card-icon-color);
+  }
+
+  .landing-card-label-pipeline {
+    color: var(--landing-card-label-pipeline);
+  }
+
+  .landing-card-label-patch {
+    color: var(--landing-card-label-patch);
+  }
+
+  .landing-card-label-flaw {
+    color: var(--landing-card-label-flaw);
+  }
+
+  .landing-card-flaw-item {
+    color: var(--landing-card-flaw-item);
+  }
+
+  .landing-vignette {
+    background: var(--landing-vignette);
+  }
+
+  /* ── Auth Pages scoped classes ── */
+  .auth-overlay {
+    background: var(--auth-overlay);
+  }
+
+  .auth-header {
+    background-color: var(--auth-header-bg);
+    border-bottom: 1px solid var(--auth-header-border);
+    backdrop-filter: blur(var(--auth-header-blur));
+    -webkit-backdrop-filter: blur(var(--auth-header-blur));
+  }
+
+  .auth-brand-icon {
+    background-color: var(--auth-brand-icon-bg);
+    border: 1px solid var(--auth-brand-icon-border);
+    color: var(--auth-brand-icon-color);
+  }
+
+  .auth-card-brand-icon {
+    background-color: var(--auth-card-brand-icon-bg);
+    border: 1px solid var(--auth-brand-icon-border);
+    color: var(--auth-brand-icon-color);
+  }
+
+  .auth-brand-ai {
+    color: var(--auth-brand-ai);
+  }
+
+  .auth-nav-label {
+    color: var(--auth-nav-text);
+  }
+
+  .auth-toggle-btn {
+    background-color: var(--auth-toggle-bg);
+    color: var(--auth-toggle-text);
+    border: 1px solid var(--auth-toggle-border);
+    box-shadow: var(--auth-toggle-shadow);
+  }
+  .auth-toggle-btn:hover {
+    background-color: var(--auth-toggle-hover-bg);
+    color: var(--auth-toggle-hover-text);
+  }
+
+  .auth-toggle-float-btn {
+    background-color: var(--auth-toggle-float-bg);
+    color: var(--auth-toggle-float-text);
+    border: 1px solid var(--auth-toggle-float-border);
+    box-shadow: var(--auth-toggle-shadow);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+  }
+  .auth-toggle-float-btn:hover {
+    background-color: var(--auth-toggle-hover-bg);
+    color: var(--auth-toggle-hover-text);
+  }
+
+  .auth-nav-cta {
+    box-shadow: var(--auth-nav-cta-shadow);
+  }
+
+  .auth-card {
+    background-color: var(--auth-card-bg);
+    border: 1px solid var(--auth-card-border);
+    box-shadow: var(--auth-card-shadow);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .auth-eyebrow {
+    color: var(--auth-eyebrow);
+  }
+
+  .auth-input {
+    background-color: var(--auth-input-bg);
+    border: 1px solid var(--color-outline);
+    color: var(--color-on-surface);
+  }
+  .auth-input::placeholder {
+    color: var(--auth-input-placeholder);
+  }
+  .auth-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px var(--auth-input-focus-ring);
+  }
+
+  .auth-input-icon {
+    color: var(--auth-input-icon);
+  }
+
+  .auth-pw-toggle {
+    color: var(--auth-input-icon);
+  }
+  .auth-pw-toggle:hover {
+    color: var(--color-on-surface);
+  }
+
+  .auth-cta-btn {
+    background: var(--auth-cta-bg);
+    box-shadow: var(--auth-cta-shadow);
+  }
+  .auth-cta-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--auth-cta-ring-offset), 0 0 0 4px var(--color-accent), var(--auth-cta-shadow);
+  }
+
+  .auth-footer-link {
+    color: var(--auth-link);
+  }
+  .auth-footer-link:hover {
+    color: var(--auth-link-hover);
   }
 }
 
