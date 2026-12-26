@@ -67,8 +67,8 @@ Stage 4: Deterministic SAST (Semgrep Core Rules)
 Stage 5: Supplementary AI Scan (GPT-4.1 mini)
         │  Evaluates SAST candidates to prune false positives & surface business logic flaws
         ▼
-Stage 6: RAG Memory Recall (Chroma Cloud Vector DB)
-        │  Embeds findings and queries Chroma finding_memory for prior art fixes (threshold 0.35)
+Stage 6: RAG Memory Recall (Pinecone Vector DB)
+        │  Embeds findings and queries Pinecone finding-memory index for prior art fixes (threshold 0.35)
         ▼
 Stage 7: Severity Triage (Patchline Risk Engine)
         │  Deduplicates overlapping SAST + AI findings, assigns CWE classifications & risk scores
@@ -84,7 +84,7 @@ Stage 8: Awaiting Approval (Patchline Gatekeeper)
 Two separate modules handle finding lookup and retrieval:
 
 - **`app/core/es_client.py`** — Elasticsearch-backed **keyword / full-text** search over past findings, powering the frontend's search bar (`GET /api/v1/search`). Falls back to a MongoDB regex scan if Elasticsearch is disabled (`app/routers/search.py`).
-- **`app/core/memory_store.py`** — RAG **semantic retrieval**: embeds finding metadata (`text-embedding-3-small`) and indexes vectors into a **Chroma Cloud** collection (`finding_memory`). When generating a fix, past similar findings and their outcomes are retrieved (`retrieve_similar`) and injected into the prompt as prior art context.
+- **`app/core/memory_store.py`** — RAG **semantic retrieval**: embeds finding metadata (`text-embedding-3-small`) and indexes vectors into a **Pinecone** index (`finding-memory`). When generating a fix, past similar findings and their outcomes are retrieved (`retrieve_similar`) and injected into the prompt as prior art context.
 
 ```
 Scan findings (per scan)                     New finding (fix requested)
@@ -94,8 +94,8 @@ Embed finding text                           Embed finding text
 (app/services/embeddings.py)                 (same embed() call)
         │                                              │
         ▼                                              ▼
-Upsert into Chroma Cloud                     Two-pass Chroma HNSW query:
-finding_memory collection                    1. Owner-scoped query (ownerId + hasFix=True)
+Upsert into Pinecone                         Two-pass Pinecone query:
+finding-memory index                         1. Owner-scoped query (ownerId + hasFix=True)
 (index_finding)                              2. Community fallback (hasFix=True only)
                                              Filtered by MIN_SIMILARITY_THRESHOLD = 0.35
                                                         │
@@ -112,7 +112,7 @@ finding_memory collection                    1. Owner-scoped query (ownerId + ha
                                                         │
                                                         ▼
                                               record_fix_outcome stamps the
-                                              verified outcome back onto Chroma,
+                                              verified outcome back onto Pinecone,
                                               closing the loop for future scans
 ```
 
