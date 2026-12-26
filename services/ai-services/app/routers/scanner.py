@@ -137,7 +137,7 @@ class ScanResponse(BaseModel):
     aiAnalysisNote: Optional[str] = None       # human-readable note when AI coverage was limited
     resolvedCount: Optional[int] = None        # incremental scans only — findings from the previous scan that no longer reproduce
     # RAG "Remember" step (app/core/memory_store.py): whether this scan's
-    # findings were queued for embedding into Chroma Cloud as they were
+    # findings were queued for embedding into Pinecone as they were
     # persisted. Doesn't confirm each one succeeded (index_finding is
     # best-effort and never raises) — just whether the pipeline is switched
     # on, so the UI can show "memory indexing enabled" vs. leave it out
@@ -458,7 +458,7 @@ async def _generate_fix(finding: dict, original_content: str, repo_full: str, ow
                 f"  Strategy: {item.get('fixSummary')}"
             )
         user_prompt += (
-            "\n\n### SIMILAR PAST FIXES & PRIOR ART (retrieved from Chroma vector memory)\n"
+            "\n\n### SIMILAR PAST FIXES & PRIOR ART (retrieved from Pinecone vector memory)\n"
             "CRITICAL DIRECTIVES FOR PRIOR ART:\n"
             "1. For items labeled [VERIFIED SUCCESSFUL PATCH]: Adapt and build upon their proven fix pattern.\n"
             "2. For items labeled [COMMUNITY PRIOR ART]: Use as general reference — adapt to this codebase.\n"

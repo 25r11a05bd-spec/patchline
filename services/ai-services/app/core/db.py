@@ -50,7 +50,7 @@ async def ensure_indexes() -> None:
     await db.scan_history.create_index([("ownerId", 1), ("scannedAt", -1)])
     await db.scan_history.create_index([("scannedAt", -1)])
     # Note: RAG memory (app/core/memory_store.py) no longer stores anything
-    # in MongoDB — finding embeddings + metadata live in a Chroma Cloud
-    # collection (app/core/chroma_client.py), so there's no finding_memory
+    # in MongoDB — finding embeddings + metadata live in a Pinecone
+    # index (app/core/pinecone_client.py), so there's no finding_memory
     # index to maintain here.
 

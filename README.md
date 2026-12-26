@@ -209,7 +209,7 @@ flowchart TB
 
     WORKER --> AI[FastAPI AI Service]
     AI --> LLM[Featherless / GPT]
-    AI --> RAG[ChromaDB RAG]
+    AI --> RAG[Pinecone RAG]
 
     WORKER --> ES[(Elasticsearch)]
     WORKER --> NEO[(Neo4j)]
@@ -238,7 +238,7 @@ flowchart TB
 | Authentication | Supabase Auth + RS256 JWT | Authentication |
 | Queue | BullMQ | Background jobs |
 | Cache | Redis | Caching and job coordination |
-| Vector Database | ChromaDB | RAG retrieval |
+| Vector Database | Pinecone | RAG retrieval |
 | Search Engine | Elasticsearch | Security finding search |
 | Graph Database | Neo4j | Relationship analysis |
 | Object Storage | Azure Blob Storage | Scan artifacts |
@@ -367,7 +367,7 @@ PatchLine uses specialized AI components to handle different stages of vulnerabi
 
 ### Retrieval-Augmented Generation
 
-ChromaDB provides contextual security knowledge to AI components.
+Pinecone provides contextual security knowledge to AI components.
 
 Knowledge sources:
 
@@ -412,7 +412,7 @@ PatchLine follows these principles:
 |---|---|
 | MongoDB | Users, repositories, scans, findings and remediation history |
 | Redis | Job queues, cache and temporary coordination data |
-| ChromaDB | Security documentation embeddings |
+| Pinecone | Security documentation embeddings |
 | Elasticsearch | Searchable vulnerability findings |
 | Neo4j | Repository, dependency and vulnerability relationships |
 | Azure Blob | Reports, scan artifacts and execution outputs |
@@ -553,8 +553,10 @@ GITHUB_WEBHOOK_SECRET=
 FEATHERLESS_API_KEY=
 OPENAI_API_KEY=
 
-# ChromaDB
-CHROMA_URL=
+# Pinecone
+PINECONE_API_KEY=
+PINECONE_INDEX=finding-memory
+PINECONE_HOST=
 
 # Elasticsearch
 ELASTICSEARCH_URL=
@@ -590,7 +592,7 @@ The proposed deployment model separates application services, background process
 | Background Workers | Docker containers |
 | MongoDB | MongoDB Atlas |
 | Redis | Redis Cloud |
-| ChromaDB | Persistent Docker deployment |
+| Pinecone | Managed serverless index |
 | Elasticsearch | Elastic Cloud |
 | Neo4j | Neo4j Aura |
 | Object Storage | Azure Blob Storage |
@@ -620,7 +622,7 @@ The proposed deployment model separates application services, background process
 - [ ] FastAPI AI service
 - [ ] Featherless integration
 - [ ] GPT fallback
-- [ ] ChromaDB integration
+- [ ] Pinecone integration
 - [ ] RAG pipeline
 - [ ] Root cause analysis
 - [ ] AI remediation generation

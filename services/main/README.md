@@ -129,7 +129,7 @@ flowchart TD
 | Primary Database | MongoDB |
 | Authentication | Supabase Auth, RS256 JWT |
 | Cache & Queue | Redis, BullMQ |
-| Vector Database | ChromaDB |
+| Vector Database | Pinecone |
 | Search Engine | Elasticsearch |
 | Graph Database | Neo4j |
 | Object Storage | Azure Blob Storage |
@@ -156,7 +156,7 @@ PatchLine uses specialized AI responsibilities instead of relying on a single ge
 
 ### Retrieval-Augmented Generation (RAG)
 
-ChromaDB stores and retrieves relevant security documentation, vulnerability information, and remediation knowledge.
+Pinecone stores and retrieves relevant security documentation, vulnerability information, and remediation knowledge.
 
 Knowledge sources include:
 
@@ -197,7 +197,7 @@ flowchart TB
     W --> SEC[Security Scanning Engine]
     SEC --> AI[FastAPI AI Service]
     AI --> LLM[Featherless / GPT]
-    AI --> VDB[(ChromaDB)]
+    AI --> VDB[(Pinecone)]
     W --> ES[(Elasticsearch)]
     W --> N[(Neo4j)]
     W --> AZ[Azure Blob Storage]

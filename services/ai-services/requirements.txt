@@ -46,11 +46,10 @@ aiohttp==3.11.11
 # optional at runtime: app/core/es_client.py no-ops if ES_URL/ES_CLOUD_ID unset.
 elasticsearch[async]==8.17.0
 
-# Chroma Cloud client (RAG memory's vector store — app/core/chroma_client.py).
-# Sync SDK only, so calls are dispatched via asyncio.to_thread; optional at
-# runtime the same way es_client.py is: no-ops if RAG_MEMORY_ENABLED is
-# false or CHROMA_API_KEY is unset.
-chromadb==1.5.9
+# Pinecone client (RAG memory's vector store — app/core/pinecone_client.py).
+# Sync SDK wrapped via asyncio.to_thread; optional at runtime the same way
+# es_client.py is: no-ops if RAG_MEMORY_ENABLED is false or PINECONE_API_KEY is unset.
+pinecone==5.4.2
 
 # SAST engine — the deterministic scanner's primary, AST-based detector
 # (app/services/scanning/semgrep_engine.py). Ships a bundled native binary

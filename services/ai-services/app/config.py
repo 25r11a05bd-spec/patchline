@@ -135,17 +135,17 @@ class Settings(BaseSettings):
     embedding_provider: str = "mock"
     azure_openai_embedding_deployment: str = ""
 
-    # ── Chroma Cloud (vector storage for RAG memory — app/core/chroma_client.py) ──
-    # Embeddings for finding_memory live in a Chroma Cloud collection rather
-    # than alongside the finding metadata, so this is required whenever
-    # RAG_MEMORY_ENABLED is true. tenant/database can be left unset — the
-    # CloudClient resolves them from the API key's scope as long as the key
-    # is scoped to a single database.
-    chroma_api_key: Optional[str] = None
-    chroma_host: str = "api.trychroma.com"   # override only for self-hosted Chroma
-    chroma_tenant: Optional[str] = None
-    chroma_database: Optional[str] = None
-    chroma_collection: str = "finding_memory"
+    # ── Pinecone (vector storage for RAG memory — app/core/pinecone_client.py) ──
+    # Embeddings for finding_memory live in a Pinecone index rather than alongside
+    # the finding metadata, so this is required whenever RAG_MEMORY_ENABLED is true.
+    # Set PINECONE_HOST to connect directly to a data-plane host without a
+    # describe_index/list_indexes control-plane call.
+    pinecone_api_key: Optional[str] = None
+    pinecone_index: str = "finding-memory"
+    pinecone_namespace: str = ""
+    pinecone_host: Optional[str] = None
+    pinecone_cloud: str = "aws"
+    pinecone_region: str = "us-east-1"
 
     @property
     def cors_origin_list(self) -> list[str]:

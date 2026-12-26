@@ -4,17 +4,18 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-from app.core import memory_store, chroma_client
+from app.core import memory_store, pinecone_client
 from azure.storage.blob.aio import BlobServiceClient
 
 async def verify_all():
     print("==================================================")
-    print("1. VERIFYING CHROMADB RAG WORKFLOW")
+    print("1. VERIFYING PINECONE RAG WORKFLOW")
     print("==================================================")
     
-    col = await chroma_client.get_collection()
-    count = await asyncio.to_thread(col.count)
-    print(f"Total documents currently in Chroma Cloud: {count}")
+    index = await pinecone_client.get_index()
+    stats = await asyncio.to_thread(index.describe_index_stats)
+    count = stats.get("total_vector_count", 0) if isinstance(stats, dict) else getattr(stats, "total_vector_count", 0)
+    print(f"Total vectors currently in Pinecone: {count}")
     
     test_finding = {
         "id": "probe-sql-finding",
@@ -27,7 +28,7 @@ async def verify_all():
     
     print("\nExecuting semantic RAG search for SQL injection finding...")
     results = await memory_store.retrieve_similar(owner_id="", finding=test_finding, top_k=3)
-    print(f"Retrieved {len(results)} relevant prior fixes from ChromaDB:")
+    print(f"Retrieved {len(results)} relevant prior fixes from Pinecone:")
     for idx, item in enumerate(results, 1):
         print(f"  [{idx}] Title: {item.get('title')}")
         print(f"      Similarity: {item.get('similarity')*100:.1f}%")
