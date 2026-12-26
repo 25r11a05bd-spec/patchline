@@ -2,9 +2,10 @@
 Elasticsearch integration for full-text search over scan findings.
 
 Design goals:
-  - Optional at runtime. If ES_URL (or ES_CLOUD_ID) isn't set, every function
-    here becomes a safe no-op / returns an empty result instead of raising —
-    search degrades to "unavailable", it never takes the scanner down.
+  - Optional at runtime. If ES_ENDPOINT (or ES_URL / ELASTICSEARCH_URL /
+    ES_CLOUD_ID) isn't set, every function here becomes a safe no-op / returns
+    an empty result instead of raising — search degrades to "unavailable", it
+    never takes the scanner down.
   - Indexing happens best-effort, right after a scan is persisted to Mongo.
     Mongo (scan_history) stays the source of truth; ES is a derived, rebuildable
     search index. If ES indexing fails, the scan result to the caller is
@@ -35,18 +36,33 @@ _client: Optional[AsyncElasticsearch] = None
 _checked_unavailable = False
 
 
+def _parse_api_key(raw: Optional[str]) -> Optional[str | tuple[str, str]]:
+    if not raw:
+        return None
+    key = raw.strip()
+    if not key:
+        return None
+    # Elastic Cloud issues either a single base64-encoded API key string or
+    # an "<id>:<api_key>" pair; base64 strings never contain ":".
+    if ":" in key:
+        key_id, secret = key.split(":", 1)
+        return (key_id.strip(), secret.strip())
+    return key
+
+
 def _build_client() -> Optional[AsyncElasticsearch]:
     settings = get_settings()
-    endpoint = settings.es_endpoint or settings.es_url
+    endpoint = (settings.es_endpoint or settings.es_url or settings.elasticsearch_url or "").strip().rstrip("/")
+    api_key = _parse_api_key(settings.es_api_key or settings.elasticsearch_api_key)
     if endpoint:
         kwargs: dict[str, Any] = {"hosts": [endpoint]}
-        if settings.es_api_key:
-            kwargs["api_key"] = settings.es_api_key
+        if api_key is not None:
+            kwargs["api_key"] = api_key
         elif settings.es_username and settings.es_password:
             kwargs["basic_auth"] = (settings.es_username, settings.es_password)
         return AsyncElasticsearch(**kwargs)
-    if settings.es_cloud_id and settings.es_api_key:
-        return AsyncElasticsearch(cloud_id=settings.es_cloud_id, api_key=settings.es_api_key)
+    if settings.es_cloud_id and api_key is not None:
+        return AsyncElasticsearch(cloud_id=settings.es_cloud_id.strip(), api_key=api_key)
     return None
 
 

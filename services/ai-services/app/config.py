@@ -107,14 +107,18 @@ class Settings(BaseSettings):
     stuck_fix_processing_minutes: int = 30  # older than this = considered abandoned
     reconciliation_interval_seconds: int = 300  # how often the sweep runs
 
-    # ── Elasticsearch (optional — search degrades gracefully if unset) ──
-    # Direct endpoint URL (e.g. http://localhost:9200 or https://your-es-cluster-endpoint:9200)
+    # ── Elasticsearch / Elastic Cloud (optional — search degrades gracefully if unset) ──
+    # Preferred for Elastic Cloud: ES_ENDPOINT + ES_API_KEY.
+    # Accepts standard Elastic Cloud deployments, Serverless endpoints, or self-hosted URLs.
     es_endpoint: Optional[str] = None
     es_url: Optional[str] = None
     es_cloud_id: Optional[str] = None
     es_api_key: Optional[str] = None
     es_username: Optional[str] = None
     es_password: Optional[str] = None
+    # Aliases matching the root README.md
+    elasticsearch_url: Optional[str] = None
+    elasticsearch_api_key: Optional[str] = None
 
     # ── RAG memory (Remember step — app/core/memory_store.py) ──
     # Semantic recall over past findings/fixes at fix-generation time.
